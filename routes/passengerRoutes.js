@@ -1,3 +1,10 @@
-// Route to get past  bookings
+const express = require('express');
 
-// to provide feedback for a booking
+const {createBooking} = require('../controllers/passengerController');
+const authMiddleware = require('../middlewares/authMiddleware');
+
+const  router = express.Router();
+
+router.post('/ride',authMiddleware, createBooking);
+
+module.exports = router;
